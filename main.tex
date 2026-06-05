@@ -1,0 +1,764 @@
+\documentclass[12pt, a4paper, openany]{report}
+
+% ================================================================
+% ENCODAGE & LANGUE
+% ================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ================================================================
+% GÉOMÉTRIE
+% ================================================================
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.8cm, left=3cm, right=2.5cm}
+
+% ================================================================
+% TYPOGRAPHIE
+% ================================================================
+\usepackage{palatino}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{lettrine}    % Lettrines pour chapitres
+\usepackage{GoudyIn}    % Police lettrine décorative
+
+% ================================================================
+% COULEURS
+% ================================================================
+\usepackage[dvipsnames, table]{xcolor}
+\definecolor{BoisFonce}{RGB}{10, 48, 78}      % Deep Ocean Blue
+\definecolor{BoisMoyen}{RGB}{28, 105, 145}    % Medium Sea Blue
+\definecolor{BoisClair}{RGB}{145, 200, 195}   % Seafoam Green/Blue
+\definecolor{Mousse}{RGB}{12, 125, 135}       % Tropical Teal
+\definecolor{MousseClair}{RGB}{200, 235, 232} % Light Seafoam/Teal
+\definecolor{Ecorce}{RGB}{120, 162, 172}      % Reef Blue-Gray
+\definecolor{Sable}{RGB}{240, 248, 250}       % Soft Lagoon Aqua (Title Page Background)
+\definecolor{SableFonce}{RGB}{212, 232, 238}  % Lagoon Tint
+\definecolor{Terre}{RGB}{18, 75, 105}         % Abyssal Blue
+\definecolor{OrangeRef}{RGB}{240, 100, 80}    % Vibrant Coral
+\definecolor{OrangePale}{RGB}{255, 220, 212}  % Pale Coral / Peach
+\definecolor{GrisTexture}{RGB}{222, 238, 242} % Frosty Lagoon Ice Blue
+\definecolor{OrDore}{RGB}{230, 135, 95}       % Golden Coral
+
+% ================================================================
+% GRAPHIQUES & TIKZ
+% ================================================================
+\usepackage{graphicx}
+\usepackage{pgfornament}
+\usepackage{tikz}
+\usetikzlibrary{patterns, decorations.pathmorphing, 
+                shapes.geometric, calc, fadings}
+
+% ================================================================
+% TABLEAUX
+% ================================================================
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{multirow}
+\renewcommand{\arraystretch}{1.5}
+
+% ================================================================
+% LISTES
+% ================================================================
+\usepackage{enumitem}
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, leftmargin=2em, itemsep=4pt}
+\setlist[itemize,1]{label={\color{OrangeRef}\textbullet}, leftmargin=2em, itemsep=4pt}
+
+% ================================================================
+% BOÎTES DÉCORATIVES
+% ================================================================
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% Style boîte chapitre (page de titre de chapitre)
+\tcbset{
+  chapbox/.style={
+    enhanced,
+    colback=GrisTexture,
+    colframe=OrangeRef,
+    coltext=BoisFonce,
+    fontupper=\bfseries\large,
+    boxrule=1.5pt,
+    arc=10pt,
+    left=20pt, right=20pt, top=12pt, bottom=12pt,
+    width=0.72\textwidth,
+    halign=center,
+    drop shadow={BoisMoyen!40, opacity=0.5}
+  }
+}
+
+% Style boîte section
+\tcbset{
+  secbox/.style={
+    enhanced,
+    colback=OrangePale!50,
+    colframe=OrangeRef,
+    coltext=BoisFonce,
+    fontupper=\bfseries\normalsize,
+    boxrule=0.8pt,
+    arc=6pt,
+    left=14pt, right=14pt, top=7pt, bottom=7pt,
+    width=0.55\textwidth,
+    halign=center
+  }
+}
+
+% Boîte encadrée pour les citations remarquables
+\newtcolorbox{citatebox}{
+  enhanced,
+  colback=Sable,
+  colframe=BoisClair,
+  coltext=BoisFonce,
+  fontupper=\itshape,
+  boxrule=1pt,
+  arc=4pt,
+  left=16pt, right=16pt, top=8pt, bottom=8pt,
+  borderline west={3pt}{0pt}{OrangeRef},
+  sharp corners=west
+}
+
+% Boîte info/définition
+\newtcolorbox{infobox}[1][]{
+  enhanced,
+  colback=Sable!60,
+  colframe=Mousse!70,
+  colbacktitle=Mousse!80,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.8pt,
+  arc=5pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+}
+
+% ================================================================
+% TITRAGE DES CHAPITRES & SECTIONS
+% ================================================================
+\usepackage{titlesec}
+
+% En-tête de chapitre avec ornements
+\titleformat{\chapter}[block]
+  {\normalfont}
+  {}
+  {0pt}
+  {%
+    \thispagestyle{empty}%
+    \begin{center}%
+      \vspace*{6cm}%
+      \begin{tikzpicture}
+        % Ligne décorative supérieure
+        \draw[OrangeRef, line width=1.5pt] (0,0) -- (12,0);
+        \draw[BoisClair, line width=0.5pt] (0,-0.12) -- (12,-0.12);
+        % Losange central
+        \node[diamond, fill=OrangeRef, inner sep=3pt] at (6, 0) {};
+      \end{tikzpicture}\\[12pt]
+      \begin{tcolorbox}[chapbox]%
+  }
+[\end{tcolorbox}%
+  \vspace{6pt}%
+  \begin{tikzpicture}
+    \draw[OrangeRef, line width=1.5pt] (0,0) -- (12,0);
+    \draw[BoisClair, line width=0.5pt] (0,0.12) -- (12,0.12);
+    \node[diamond, fill=OrangeRef, inner sep=3pt] at (6, 0) {};
+  \end{tikzpicture}%
+  \end{center}%
+]
+
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+
+% Chapitre sans numéro (Introduction, Conclusion, etc.)
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont}
+  {}
+  {0pt}
+  {%
+    \thispagestyle{empty}%
+    \begin{center}%
+      \vspace*{6cm}%
+      \begin{tikzpicture}
+        \draw[OrangeRef, line width=1.5pt] (0,0) -- (12,0);
+        \draw[BoisClair, line width=0.5pt] (0,-0.12) -- (12,-0.12);
+        \node[diamond, fill=OrangeRef, inner sep=3pt] at (6, 0) {};
+      \end{tikzpicture}\\[12pt]
+      \begin{tcolorbox}[chapbox]%
+  }
+[\end{tcolorbox}%
+  \vspace{6pt}%
+  \begin{tikzpicture}
+    \draw[OrangeRef, line width=1.5pt] (0,0) -- (12,0);
+    \draw[BoisClair, line width=0.5pt] (0,0.12) -- (12,0.12);
+    \node[diamond, fill=OrangeRef, inner sep=3pt] at (6, 0) {};
+  \end{tikzpicture}%
+  \end{center}%
+]
+
+% Sections avec filet coloré
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{BoisFonce}}
+  {\thesection.}
+  {0.6em}
+  {}
+  [\vspace{2pt}{\color{OrangeRef}\titlerule[1.2pt]}]
+
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+
+% Sous-sections
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{BoisMoyen}}
+  {\thesubsection.}
+  {0.5em}
+  {}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ================================================================
+% EN-TÊTES & PIEDS DE PAGE
+% ================================================================
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Filet personnalisé en en-tête
+\fancyhead[R]{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[BoisClair, line width=0.5pt] (0,0) -- (12,0);
+    \node[right] at (0,0.15) {\small\color{BoisMoyen}\thepage};
+  \end{tikzpicture}%
+}
+\fancyhead[L]{\small\color{BoisClair}\itshape Le Ngondo — Assemblée des peuples Sawa}
+
+% Pied de page sobre
+\fancyfoot[C]{\begin{tikzpicture}
+  \draw[BoisClair!60, line width=0.4pt] (0,0) -- (14,0);
+  \node[diamond, fill=BoisClair!60, inner sep=1.5pt] at (7,0) {};
+\end{tikzpicture}}
+
+% ================================================================
+% TABLE DES MATIÈRES
+% ================================================================
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{BoisFonce}}
+\renewcommand{\cftchapleader}{\color{BoisClair}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\color{BoisClair!70}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+
+% ================================================================
+% NOTES DE BAS DE PAGE & HYPERLIENS
+% ================================================================
+\usepackage{footnote}
+\usepackage{footnotehyper}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=BoisFonce,
+    urlcolor=Mousse,
+    citecolor=BoisMoyen,
+    pdftitle={Présentation du Ngondo — ENSPM Maroua},
+    pdfauthor={ESSAME Joseph Archange}
+}
+
+% ================================================================
+% COMMANDES DÉCORATIVES
+% ================================================================
+
+% Bordure en zigzag pour page de garde
+\newcommand{\zigzagborder}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    % Bordure externe (BoisMoyen)
+    \draw[BoisMoyen, line width=2.5pt,
+          decorate, decoration={zigzag, segment length=7pt, amplitude=3.5pt}]
+      ([xshift=12pt, yshift=-12pt]current page.north west) --
+      ([xshift=-12pt, yshift=-12pt]current page.north east);
+    \draw[BoisMoyen, line width=2.5pt,
+          decorate, decoration={zigzag, segment length=7pt, amplitude=3.5pt}]
+      ([xshift=12pt, yshift=12pt]current page.south west) --
+      ([xshift=-12pt, yshift=12pt]current page.south east);
+    \draw[BoisMoyen, line width=2.5pt,
+          decorate, decoration={zigzag, segment length=7pt, amplitude=3.5pt}]
+      ([xshift=12pt, yshift=-12pt]current page.north west) --
+      ([xshift=12pt, yshift=12pt]current page.south west);
+    \draw[BoisMoyen, line width=2.5pt,
+          decorate, decoration={zigzag, segment length=7pt, amplitude=3.5pt}]
+      ([xshift=-12pt, yshift=-12pt]current page.north east) --
+      ([xshift=-12pt, yshift=12pt]current page.south east);
+    % Bordure interne (BoisClair, fine)
+    \draw[BoisClair, line width=0.8pt]
+      ([xshift=20pt, yshift=-20pt]current page.north west)
+      rectangle
+      ([xshift=-20pt, yshift=20pt]current page.south east);
+    % Coins ornementaux
+    \foreach \corner/\xdir/\ydir in {
+      north west/1/-1, north east/-1/-1,
+      south west/1/1, south east/-1/1}{
+      \begin{scope}[shift={([xshift=\xdir*22pt, yshift=\ydir*22pt]current page.\corner)}]
+        \node[diamond, fill=OrangeRef, inner sep=3pt] at (0,0) {};
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% Séparateur ornemental entre paragraphes
+\newcommand{\ornsep}{%
+  \vspace{8pt}%
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[BoisClair!60, line width=0.5pt] (0,0) -- (3,0);
+    \node[diamond, fill=OrangeRef!80, inner sep=2pt] at (3.4,0) {};
+    \draw[BoisClair!60, line width=0.5pt] (3.8,0) -- (6.8,0);
+  \end{tikzpicture}
+  \end{center}%
+  \vspace{4pt}%
+}
+
+% ================================================================
+% NUMÉROTATION
+% ================================================================
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ================================================================
+% DOCUMENT
+% ================================================================
+\begin{document}
+
+% ================================================================
+% PAGE DE GARDE
+% ================================================================
+\begin{titlepage}
+\zigzagborder
+\pagecolor{Sable}
+\begin{center}
+\vspace*{0.3cm}
+
+% ================================================================
+% BLOC INSTITUTIONNEL : FR | Logos | EN  (conforme image de référence)
+% ================================================================
+\begin{minipage}[t]{0.36\textwidth}
+  \centering
+  {\footnotesize\bfseries\color{BoisFonce} RÉPUBLIQUE DU CAMEROUN}\\[2pt]
+  {\footnotesize\itshape\color{BoisMoyen} Paix\,--\,Travail\,--\,Patrie}\\[4pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[4pt]
+  {\footnotesize\bfseries\color{BoisFonce} UNIVERSITÉ DE MAROUA}\\[4pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[4pt]
+  {\footnotesize\bfseries\color{BoisFonce} ÉCOLE NATIONALE SUPÉRIEURE}\\
+  {\footnotesize\bfseries\color{BoisFonce} POLYTECHNIQUE DE MAROUA}\\[4pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[4pt]
+  {\footnotesize\bfseries\color{BoisFonce} DÉPARTEMENT D'INFORMATIQUE}\\
+  {\footnotesize\bfseries\color{BoisFonce} ET TÉLÉCOMMUNICATIONS}
+\end{minipage}
+\hfill
+% Colonne centrale : deux logos empilés
+\begin{minipage}[t]{0.22\textwidth}
+  \centering
+  \includegraphics[width=2.5cm]{images1.jpg}\\[5pt]
+  \includegraphics[width=2.5cm]{logo_enspm.jpg}
+\end{minipage}
+\hfill
+% Colonne droite : version anglaise
+\begin{minipage}[t]{0.36\textwidth}
+  \centering
+  {\footnotesize\bfseries\color{BoisFonce} REPUBLIC OF CAMEROON}\\[2pt]
+  {\footnotesize\itshape\color{BoisMoyen} Peace\,--\,Work\,--\,Fatherland}\\[4pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[4pt]
+  {\footnotesize\bfseries\color{BoisFonce} UNIVERSITY OF MAROUA}\\[4pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[4pt]
+  {\footnotesize\bfseries\color{BoisFonce} NATIONAL ADVANCED SCHOOL}\\
+  {\footnotesize\bfseries\color{BoisFonce} OF ENGINEERING OF MAROUA}\\[4pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[4pt]
+  {\footnotesize\bfseries\color{BoisFonce} DEPARTMENT OF COMPUTER SCIENCE}\\
+  {\footnotesize\bfseries\color{BoisFonce} AND TELECOMMUNICATIONS}
+\end{minipage}
+
+\vspace{0.45cm}
+
+% ---- Filet séparateur ----
+\begin{tikzpicture}
+  \draw[BoisMoyen, line width=1pt] (0,0) -- (14,0);
+  \node[diamond, fill=OrangeRef, inner sep=3pt] at (7,0) {};
+\end{tikzpicture}
+
+\vspace{0.35cm}
+
+% ---- Spécialité / Filière / Nature (centré, bilingue) ----
+\begin{minipage}[t]{0.44\textwidth}
+  \centering
+  {\footnotesize\bfseries\color{BoisFonce} SPÉCIALITÉ : SCIENCE DES DONNÉES}\\[3pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[3pt]
+  {\footnotesize\bfseries\color{BoisFonce} FILIÈRE : INGÉNIEUR DE CONCEPTION}\\
+  {\footnotesize\bfseries\color{BoisFonce} DES TRAVAUX}\\[3pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[3pt]
+  {\footnotesize\bfseries\color{BoisFonce} TRAVAIL PERSONNEL DE L'ÉTUDIANT}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  \centering
+  {\footnotesize\bfseries\color{BoisFonce} SPECIALTY: DATA SCIENCE}\\[3pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[3pt]
+  {\footnotesize\bfseries\color{BoisFonce} OPTION: DESIGN ENGINEER}\\[3pt]
+  {\small\color{OrangeRef} $\star\star\star\star\star\star$}\\[3pt]
+  {\footnotesize\bfseries\color{BoisFonce} STUDENT PERSONAL ASSIGNMENT}
+\end{minipage}
+
+\vspace{0.45cm}
+
+% ---- Filet séparateur ----
+\begin{tikzpicture}
+  \draw[BoisMoyen, line width=1pt] (0,0) -- (14,0);
+  \node[diamond, fill=OrangeRef, inner sep=3pt] at (7,0) {};
+\end{tikzpicture}
+
+\vspace{0.45cm}
+
+% ---- Boîte titre centrale ----
+\begin{tcolorbox}[
+  enhanced,
+  colback=GrisTexture,
+  colframe=OrangeRef,
+  coltext=BoisFonce,
+  boxrule=1.5pt,
+  arc=10pt,
+  left=16pt, right=16pt, top=12pt, bottom=12pt,
+  width=0.88\textwidth,
+  halign=center,
+  drop shadow={BoisMoyen!30, opacity=0.5}
+]
+  {\large\bfseries\color{BoisFonce} THÈME : PRÉSENTATION DU NGONDO}\\[8pt]
+  \begin{tikzpicture}
+    \draw[BoisClair, line width=0.6pt] (0,0) -- (9,0);
+    \node[diamond, fill=OrangeRef, inner sep=2pt] at (4.5,0) {};
+  \end{tikzpicture}\\[6pt]
+  {\small\itshape\color{BoisMoyen}
+  Exégèse des composantes historiques, protocoles rituels\\
+  ésotériques et logistiques de l'Assemblée Sawa}
+\end{tcolorbox}
+
+\vspace{0.6cm}
+
+% ---- Auteur / Directeur ----
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  {\small\color{BoisMoyen}\underline{\bfseries Rédigé par\,:}}\\[8pt]
+  {\normalsize\bfseries\color{BoisFonce} ESSAME Joseph Archange}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  {\small\color{BoisMoyen}\underline{\bfseries Sous la direction de\,:}}\\[8pt]
+  {\normalsize\bfseries\color{BoisFonce} Dr WARDA Lazare}
+\end{minipage}
+
+\vspace{0.55cm}
+
+% ---- Année académique ----
+\begin{tcolorbox}[
+  enhanced,
+  colback=BoisClair!25,
+  colframe=BoisMoyen,
+  coltext=BoisFonce,
+  boxrule=1pt,
+  arc=5pt,
+  left=22pt, right=22pt, top=6pt, bottom=6pt,
+  width=0.50\textwidth,
+  halign=center
+]
+  {\bfseries\color{BoisFonce} Année Académique : 2025\,--\,2026}
+\end{tcolorbox}
+\end{center}
+\end{titlepage}
+
+\nopagecolor  % Retire le fond sable pour les pages suivantes
+\newpage
+\pagenumbering{roman}
+
+% ================================================================
+% TABLE DES MATIÈRES
+% ================================================================
+\tableofcontents
+\newpage
+
+% ================================================================
+% GLOSSAIRE
+% ================================================================
+\chapter*{GLOSSAIRE DES EXPRESSIONS DUALA}
+\addcontentsline{toc}{chapter}{Glossaire des expressions Duala}
+\newpage
+
+\begin{spacing}{1.35}
+\noindent
+\begin{tcolorbox}[infobox={Expressions rituelles et culturelles de la langue Duala}]
+\medskip
+\noindent{\color{OrangeRef}\textbf{Ntongo}} : rivière, cours d'eau ou lisé maritime.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Ndando}} : discrimination, exclusion, injustice arbitraire ou parti-pris.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Ngobi}} : cordon physique ombilical et mystique liant le nouveau-né à sa matrice.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Jengu}} (pl.\ \textit{Miengu}) : divinité hybride, génie ou esprit supérieur des profondeurs aquatiques.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Dikalo}} : message public d'annonce sacrée dont la sémantique est codifiée au tam-tam.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Esèwè / Essewe}} : danse et chant lyrique d'évocation publique, historique et spirituelle.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Mukukumé}} : psaume rituel monotone d'invocation ésotérique par les initiés.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Mwengue}} : essence de bois noble et sacrée, exclusive pour la taille des pirogues.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Maloko}} : danse traditionnelle cadencée qui magnifie les lutteurs.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Esa}} : prière et invocation collective intense adressée aux ancêtres.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Dibala}} : sanctuaire aquatique sacré, lieu d'échange direct avec le monde invisible.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Mbéatowe}} : crustacés mythiques endémiques de l'estuaire du Wouri.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Batudu ba mboa}} : collège souverain des vieux sages, patriarches et gardiens du culte.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Kaba}} : longue robe d'apparat en tissu pagne arborée par les femmes Sawa.
+
+\medskip\noindent{\color{OrangeRef}\textbf{Sandja}} : pagne drapé traditionnel porté avec prestige par les hommes de la côte.
+\end{tcolorbox}
+\end{spacing}
+
+\newpage
+\pagenumbering{arabic}
+
+% ================================================================
+% INTRODUCTION GÉNÉRALE
+% ================================================================
+\chapter*{INTRODUCTION GÉNÉRALE}
+\addcontentsline{toc}{chapter}{Introduction Générale}
+\newpage
+
+\lettrine[lines=3, lraise=0.1, nindent=0pt]{\color{OrangeRef}L}{e} \textit{Ngondo} s'affirme comme une association traditionnelle, séculaire et transversale majeure en Afrique centrale. Institution totale, elle constitue le paradigme structurel et global sur lequel se modèlent les structures et assemblées culturelles de l'arrière-pays camerounais, à l'instar du \textit{Kumze} en pays Bamiléké ou du \textit{Nguon} chez les Bamoun.
+
+\medskip
+\indent L'objectif de ce travail est de présenter, de manière holistique et sans équivoque géographique, les dimensions historiques et rituelles qui définissent le \textit{Ngondo}. Ce rapport propose une immersion exhaustive dans ses protocoles ésotériques, ses manifestations physiques compétitives et ses dynamiques de transition vers la modernité, de sorte qu'après sa lecture, la structure globale de cette cérémonie séculaire soit explicite pour le lecteur.
+
+\ornsep
+
+\begin{citatebox}
+« Le \textit{Ngondo} n'est pas seulement une fête de l'eau ; c'est la mémoire vivante du peuple Sawa, son parlement, son tribunal et son sanctuaire. »
+\end{citatebox}
+
+\newpage
+
+% ================================================================
+% CHAPITRE I
+% ================================================================
+\chapter{HISTORIOGRAPHIE, COMPOSANTES ET ÉTYMOLOGIE}
+\newpage
+
+\section{Origines et cadre géographique Duala}
+
+\lettrine[lines=2, lraise=0.05, nindent=0pt]{\color{OrangeRef}L}{es} Duala forment le noyau historique des peuples Sawa du littoral camerounais, depuis la rivière Akua Wafe jusqu'à la Sanaga maritime. D'après les sources documentaires et les traditions orales, ils partagent un ancêtre fondateur commun nommé \textbf{Mbèdi} (fils de Mbongo, lui-même fils de Mbè) et tirent leurs racines de la province au Nord-Est de la République démocratique du Congo.
+
+\medskip
+\indent Pêcheurs nés et navigateurs émérites, leur migration s'est opérée le long des cours d'eau. Après une halte à Pitti sur les rives de la Dibamba, ils s'installèrent sur l'estuaire du Wouri après contact avec les populations autochtones Bassa et Bakoko. Au milieu du XIX\textsuperscript{e} siècle, profitant de leur position stratégique, ils s'imposèrent comme les intermédiaires commerciaux exclusifs (\textit{middle men}) entre les Européens et les ethnies de l'arrière-pays.
+
+\section{Le double prisme de la genèse du Ngondo}
+
+\indent La création formelle du Ngondo oscille entre deux approches historiques documentées :
+
+\begin{enumerate}
+  \item \textbf{Le traité de pacification clanique (1814) :}
+  
+  \indent Cette thèse attribue la naissance de l'institution à un schisme politique majeur survenu entre le souverain tyrannique \textit{Bele ba Doo}\footnote{Chef supérieur Bell, réputé pour sa gouvernance de fer sans concession.} et son neveu \textit{Nganda Akwa}. Ce dernier contesta l'autorité absolue du souverain, comme formulé par le dicton local \textit{« bele a yi makwa, à nongo nde »}\footnote{Signifiant : « Le roi Bele ne mendie pas, il prend » — affirmant que les biens et les hommes appartenaient au monarque.}.
+  
+  \indent Le divorce politique de 1814 engendra de violents conflits fonciers et des discriminations entre les deux factions. Afin de restaurer l'ordre, les monarques fixèrent les limites territoriales à la rivière \textit{Besusuku}, appelée en aval \textit{Tongoa Ndando} (la rivière des discriminations). C'est de l'assemblage des suffixes \textit{Tongo} et \textit{Ndando} qu'émana le mot \textit{Ngondo}.
+
+  \item \textbf{Le rassemblement fédérateur contre l'oppression (v.\ 1830) :}
+  
+  \indent D'après les travaux de Maurice Doumbe-Moulongo, le Ngondo exista aux environs de 1830 sous l'égide du roi Ngando Akwa, considéré comme le \og père fondateur \fg{} de l'entité. L'assemblée fut créée pour contrer les exactions de \textit{Malobè Etamè}, un colosse originaire de Pongo qui pillait les commerçants Duala sur les marchés périodiques. Les quatre clans Duala se coalisèrent et recrutèrent un champion nommé \textit{Engomga} pour terrasser le tyran d'un duel à mains nues.
+  
+  \indent Suite à cette victoire, l'union prit le nom de \textit{Ngondo}, qui signifie littéralement \textit{« cordon ombilical »} (\textit{Ngobi}). Cette image forte symbolise le lien biologique et indissoluble unissant à jamais les clans de l'eau.
+\end{enumerate}
+
+\section{Statuts et pouvoirs politiques}
+
+\lettrine[lines=2, lraise=0.05, nindent=0pt]{\color{OrangeRef}A}{vant} la pénétration coloniale, le \textit{Ngondo} disposait d'un statut judiciaire suprême et sans appel, adossé à la loi du Talion (\textit{Dibombè}). Le tribunal du peuple appliquait la sentence \og vie pour vie, œil pour œil \fg{} sans distinction de classe sociale.
+
+\medskip
+\begin{citatebox}
+En 1876, le prince Eyum Ebelé de la lignée Deido fut arrêté et décapité sur un banc de sable du Wouri pour s'être opposé à une décision du Conseil. En 1883, le roi Ndumbè Lobè (King Bell) lui-même fut traduit devant le tribunal du Ngondo et dut son salut à une fuite nocturne vers l'île de Bota.
+\end{citatebox}
+
+\medskip
+\indent Durant la période coloniale, l'administration allemande encadra sévèrement l'institution pour empêcher l'émergence d'un \og État dans l'État \fg{}, supprimant ses prérogatives judiciaires capitales. En 1949, l'administration française en autorisa la renaissance officielle comme conservatoire des traditions orales, sous réserve d'être présidée exclusivement par un chef traditionnel.
+
+\newpage
+
+% ================================================================
+% CHAPITRE II
+% ================================================================
+\chapter{CHRONOLOGIE ET DESCRIPTION ANALYTIQUE DES ACTIVITÉS}
+\newpage
+
+\lettrine[lines=2, lraise=0.05, nindent=0pt]{\color{OrangeRef}L}{e} Ngondo se déploie chaque année durant le \textbf{premier week-end de décembre}. Cette temporalité correspond précisément à la période d'étiage (début de la saison sèche), marquée par la baisse du niveau du fleuve Wouri et une réduction drastique de sa salinité, rendant les eaux calmes et transparentes — condition indispensable pour l'accomplissement des épreuves nautiques et des rituels ésotériques.
+
+\section{La course de pirogues (l'épreuve reine)}
+
+\indent La course de pirogues transcende la simple dimension sportive ; elle constitue une démonstration de force technique, d'ingénierie navale et de puissance maritime entre les différents lignages Sawa. Les pirogues de compétition, pouvant mesurer plusieurs dizaines de mètres de long, sont sculptées de manière monolithique dans le \textit{Mwengue}\footnote{Essence de bois noble et sacrée choisie pour sa flottabilité et sa résistance à la pénétration de l'eau.}, une essence de bois sacrée réputée pour sa légèreté structurale.
+
+\medskip
+\indent Propulsées par des équipages d'élite constitués de dizaines de rameurs parés de leurs \textit{Sandja}, les embarcations s'affrontent sur le fleuve Wouri sous une cadence frénétique. Les mouvements synchrones des pagaies doivent vaincre la dynamique des courants. Cette activité célèbre l'esprit guerrier des ancêtres pêcheurs et sert d'indicateur direct de la cohésion et de la vigueur physique du clan.
+
+\section{La lutte traditionnelle et la dynamique du Maloko}
+
+\indent Parallèlement aux joutes nautiques, les berges sablonneuses du fleuve accueillent les combats de lutte traditionnelle. C'est une arène physique où la jeunesse Sawa extériorise les rivalités inter-claniques de façon codifiée et pacifique.
+
+\medskip
+\indent Chaque assaut est précédé et soutenu par la danse \textit{Maloko}, un rituel chorégraphique et incantatoire exécuté par les supporters pour galvaniser l'athlète et solliciter la puissance physique des ancêtres, tandis que les corps enduits d'huile s'affrontent pour projeter l'adversaire au sol.
+
+\section{L'élection de Miss Ngondo : l'ancrage dans la modernité}
+
+\lettrine[lines=2, lraise=0.05, nindent=0pt]{\color{OrangeRef}L}{'}élection de Miss Ngondo traduit la volonté des élites traditionnelles d'adapter le culte aux exigences contemporaines tout en luttant contre la dérive des valeurs face à la globalisation.
+
+\medskip
+\indent Contrairement aux concours de beauté standards, l'évaluation exclut la superficialité moderne et se centre sur le patrimoine culturel immatériel. La candidate doit :
+
+\begin{itemize}
+  \item faire preuve d'une maîtrise parfaite de sa langue maternelle (le Duala ou une variante Sawa) ;
+  \item décliner son arbre généalogique sans faille ;
+  \item maîtriser l'histoire politique des Sawa ;
+  \item arborer fièrement le \textit{Kaba} traditionnel ;
+  \item démontrer ses aptitudes dans l'art culinaire (notamment la préparation complexe du \textit{Ndolè} ou le pliage précis des \textit{Miondo}).
+\end{itemize}
+
+\newpage
+
+% ================================================================
+% CHAPITRE III
+% ================================================================
+\chapter{LE PROTOCOLE ÉSOTÉRIQUE DE FIN : LA MESSE DES EAUX}
+\newpage
+
+\lettrine[lines=3, lraise=0.1, nindent=0pt]{\color{OrangeRef}L}{a} messe des eaux représente le cœur mystique et le point culminant absolu du Ngondo. Elle se célèbre à l'aube (\textit{Mesanedi}) sur les rives du fleuve Wouri, lieu incarnant l'émanation parfaite du spirituel.
+
+\ornsep
+
+\section{L'immersion sous-marine du grand prêtre}
+
+\indent Sous les incantations monotones du \textit{Mukukumé} et les prières collectives (\textit{Esa}), un dignitaire mandaté par le collège des sages (\textit{Batudu ba mboa}) prend place à bord d'une pirogue rituelle pour rejoindre le \textit{Dibala} (le sanctuaire des eaux). Devant une foule observant un silence religieux, le prêtre s'immerge et \textbf{disparaît totalement dans les profondeurs du fleuve Wouri}.
+
+\medskip
+\indent Les récits traditionnels et les observations documentaires indiquent qu'il franchit la barrière du visible pour entrer en communion directe avec les \textit{Miengu} (esprits de l'eau), à qui il transmet les doléances et requêtes du peuple Sawa.
+
+\section{La récupération du Vase Sacré et le décryptage de l'oracle}
+
+\indent Après de longues minutes passées en apnée complète dans le monde invisible, le grand prêtre remonte à la surface en brandissant le \textbf{Vase Sacré}. Le vase, qui avait été immergé totalement vide par les officiants, réapparaît miraculeusement rempli de poissons, de crabes ou de \textit{Mbéatowe} (crustacés sacrés de l'estuaire).
+
+\medskip
+\begin{citatebox}
+Cet objet est immédiatement remis aux patriarches et aux prêtres de haut rang. Ces derniers analysent la nature, la vivacité et la quantité des éléments marins récoltés afin de décoder le message des divinités : présages de paix, risques de maladies ou d'instabilité sociale pour l'année à venir.
+\end{citatebox}
+
+\medskip
+\indent L'oracle est ensuite traduit et proclamé publiquement à l'assemblée sous forme de paraboles sacrées, dévoilant les prévisions climatiques, économiques et politiques pour l'année à venir. Le rituel se clôture par l'immersion finale de purification où la foule communie avec l'eau bénie par les esprits.
+
+\newpage
+
+% ================================================================
+% CHAPITRE IV
+% ================================================================
+\chapter{MATRICE TECHNIQUE DES INSTRUMENTS RITUELS}
+\newpage
+
+\lettrine[lines=2, lraise=0.05, nindent=0pt]{\color{OrangeRef}D}{'}un point de vue structurel, chaque instrument matériel fonctionne comme un nœud de transmission de l'information spirituelle et rythmique au sein du dispositif cérémoniel global.
+
+\vspace{0.6cm}
+
+\begin{table}[htbp]
+  \centering
+  \caption{\color{BoisFonce}Spécifications et charges symboliques des objets du culte}
+  \vspace{0.4cm}
+  \rowcolors{2}{SableFonce!45}{white}
+  \begin{tabular}{%
+    >{\bfseries\color{BoisFonce}}p{3.2cm}
+    p{5.0cm}
+    p{5.8cm}}
+    \rowcolor{BoisFonce}
+    \textcolor{white}{\textbf{Outil Sacré}} &
+    \textcolor{white}{\textbf{Usage Pratique}} &
+    \textcolor{white}{\textbf{Signification Mystique}} \\
+    \midrule
+    Le Vase Sacré
+      & Immergé en eau profonde par le grand prêtre.
+      & Réceptacle de l'oracle ; vecteur de bénédiction des \textit{Miengu}. \\
+    Le Tam-tam / Tambour
+      & Relais acoustique des messages sacrés du \textit{Dikalo}.
+      & Cordon de communication unissant les clans et synchronisant le visible. \\
+    Le Muken
+      & Clochette en fer forgé sans battant pour l'annonce publique.
+      & Outil de sacralisation de la parole et d'éveil des esprits. \\
+    Le Mbaka
+      & Claquette de bambous sonores lors des chants.
+      & Fixation du temps rythmique et harmonisation des vibrations. \\
+    Le Musai
+      & Hochet en rotin agité pendant l'\textit{Essewe}.
+      & Catalyseur de ferveur collective et d'invocation des génies. \\
+    Wonga Jengu
+      & Marmite en terre cuite des ancêtres.
+      & Symbole de l'unité biologique du sang et de la matrice familiale. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\newpage
+
+% ================================================================
+% CONCLUSION GÉNÉRALE
+% ================================================================
+\chapter*{CONCLUSION GÉNÉRALE}
+\addcontentsline{toc}{chapter}{Conclusion Générale}
+\newpage
+
+\lettrine[lines=3, lraise=0.1, nindent=0pt]{\color{OrangeRef}E}{n} définitive, le \textit{Ngondo} s'affirme comme une institution culturelle, politique et spirituelle totale, conjuguant avec rigueur performances physiques, intégration adaptative de la jeunesse et rituels ésotériques de haute volée.
+
+\medskip
+\indent Pour un futur ingénieur en \textit{Data Science} de l'École Nationale Supérieure Polytechnique de Maroua, l'étude structurée de cette cérémonie met en évidence l'existence de systèmes de codification, de filtrage et de transmission de l'information — du message binaire du \textit{Dikalo} au décryptage de l'oracle marin contenu dans le vase — d'une précision remarquable.
+
+\ornsep
+
+\begin{citatebox}
+Préserver ce patrimoine immatériel face à la mondialisation et à la pollution industrielle qui menace son sanctuaire du fleuve Wouri constitue le défi majeur de la nouvelle génération d'intellectuels camerounais.
+\end{citatebox}
+
+\newpage
+
+% ================================================================
+% BIBLIOGRAPHIE
+% ================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliographie}
+
+\bibitem{doumbe1972}
+  \textsc{Doumbe-Moulongo}, Maurice. (1972).
+  \textit{Le Ngondo : Assemblée traditionnelle du peuple Duala}.
+  Yaoundé : Centre d'édition et de production de manuels et d'auxiliaires de l'enseignement.
+
+\bibitem{dibombe2016}
+  \textsc{Dibombe Matio}, Anne Laure Pauline. (2016).
+  \textit{La place du Ngondo dans l'évolution de la communauté Duala}.
+  Mémoire de DIPES II en Histoire, Université de Yaoundé I.
+
+\bibitem{abwa2003}
+  \textsc{Abwa}, Daniel. (2003).
+  \textit{Commissaires et Lamibé : Les partenaires au choix difficile. Cameroun sous tutelle française (1916--1960)}.
+  Paris : L'Harmattan.
+
+\bibitem{dika1995}
+  \textsc{Dika-Akwa Nya Bonambela}, Prince Akwa. (1995).
+  \textit{Les problèmes de l'anthropologie et de l'histoire africaines}.
+  Yaoundé : Éditions Clé.
+
+\bibitem{woermann1884}
+  \textsc{Austen}, Ralph A., \& \textsc{Derrick}, Jonathan. (1999).
+  \textit{Middlemen of the Cameroons Rivers: The Duala and their Hinterland, c.\ 1600--1960}.
+  Cambridge : Cambridge University Press.
+
+\end{thebibliography}
+
+\end{document}
